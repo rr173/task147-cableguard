@@ -77,7 +77,7 @@ func (s *Service) ClearAlarm(ctx context.Context, id string) error {
 	if a.State == model.AlarmCleared {
 		return model.ErrState
 	}
-	if e = s.store.UpdateAlarmState(ctx, id, model.AlarmAcknowledged); e != nil {
+	if e = s.store.UpdateAlarmState(ctx, id, model.AlarmCleared); e != nil {
 		return e
 	}
 	return s.event(ctx, "alarm_cleared", id, map[string]string{"state": "cleared"})

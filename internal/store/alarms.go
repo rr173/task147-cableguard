@@ -29,9 +29,6 @@ func (s *Store) CreateAlarm(ctx context.Context, v model.Alarm) (model.Alarm, bo
 	return v, created, nil
 }
 func (s *Store) UpdateAlarmState(ctx context.Context, id string, state model.AlarmState) error {
-	if state == model.AlarmCleared {
-		state = model.AlarmAcknowledged
-	}
 	r, e := s.db.ExecContext(ctx, `UPDATE alarms SET state=? WHERE id=?`, state, id)
 	if e != nil {
 		return e

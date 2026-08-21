@@ -46,7 +46,7 @@ func (a *API) ackAlarm(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]string{"state": "acknowledged"})
 }
 func (a *API) clearAlarm(w http.ResponseWriter, r *http.Request) {
-	if e := a.svc.AcknowledgeAlarm(r.Context(), r.PathValue("id")); e != nil {
+	if e := a.svc.ClearAlarm(r.Context(), r.PathValue("id")); e != nil {
 		writeError(w, e)
 		return
 	}
