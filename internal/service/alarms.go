@@ -35,7 +35,7 @@ func (s *Service) ReportAlarm(ctx context.Context, in ReportAlarmInput) (model.A
 		return stored, false, e
 	}
 	if !created {
-		return stored, true, nil
+		return stored, false, nil
 	}
 	return stored, true, s.event(ctx, "alarm_reported", stored.ID, stored)
 }

@@ -14,7 +14,7 @@ func (s *Store) CreateAlarm(ctx context.Context, v model.Alarm) (model.Alarm, bo
 		old, e := scanAlarm(row)
 		if e == nil {
 			v = old
-			created = true
+			created = false
 			return nil
 		}
 		if e != model.ErrNotFound {
