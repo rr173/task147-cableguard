@@ -1,0 +1,9 @@
+*.db
+*.db-shm
+*.db-wal
+cableguard
+vendor/
+node_modules/
+.DS_Store
+训练记录.md
+*.xlsx
