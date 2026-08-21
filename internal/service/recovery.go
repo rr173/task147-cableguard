@@ -19,7 +19,7 @@ func (s *Service) Recover(ctx context.Context) (RecoveryReport, error) {
 	}
 	report := RecoveryReport{EventCount: len(snap.Events)}
 	for _, p := range snap.Plans {
-		if p.State == model.PlanDraft {
+		if p.State.Open() {
 			report.OpenPlans++
 		}
 	}

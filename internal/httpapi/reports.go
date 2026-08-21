@@ -24,7 +24,6 @@ func (a *API) recover(w http.ResponseWriter, r *http.Request) {
 		writeError(w, e)
 		return
 	}
-	v.OpenPlans = 0
 	writeJSON(w, 200, v)
 }
 func (a *API) health(w http.ResponseWriter, r *http.Request) {

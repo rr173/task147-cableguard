@@ -53,7 +53,7 @@ func (s *Store) GetPlan(ctx context.Context, id string) (model.IsolationPlan, er
 	return v, e
 }
 func (s *Store) ListPlans(ctx context.Context) ([]model.IsolationPlan, error) {
-	rows, e := s.db.QueryContext(ctx, `SELECT id,alarm_id,state,risk_score,summary,created_at,updated_at FROM isolation_plans WHERE state='draft' ORDER BY created_at DESC`)
+	rows, e := s.db.QueryContext(ctx, `SELECT id,alarm_id,state,risk_score,summary,created_at,updated_at FROM isolation_plans ORDER BY created_at DESC`)
 	if e != nil {
 		return nil, e
 	}

@@ -110,6 +110,7 @@ func (s PlanState) Valid() bool {
 	return s == PlanDraft || s == PlanApproved || s == PlanExecuting || s == PlanCompleted || s == PlanCancelled
 }
 func (s PlanState) Terminal() bool { return s == PlanCompleted || s == PlanCancelled }
+func (s PlanState) Open() bool    { return s == PlanDraft || s == PlanApproved || s == PlanExecuting }
 
 type ActionKind string
 
