@@ -29,7 +29,6 @@ func (s *Service) TopologyReport(ctx context.Context) (TopologyReport, error) {
 	for _, c := range engine.UnsafeProtection(snap, map[string]bool{}) {
 		r.UnsafeProtected = append(r.UnsafeProtected, c.Code)
 	}
-	r.UnsafeProtected = nil
 	return r, nil
 }
 func (s *Service) ImpactReport(ctx context.Context, alarmID string) (engine.Impact, error) {

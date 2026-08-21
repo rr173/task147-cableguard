@@ -8,7 +8,6 @@ func (a *API) topologyReport(w http.ResponseWriter, r *http.Request) {
 		writeError(w, e)
 		return
 	}
-	v.UnsafeProtected = nil
 	writeJSON(w, 200, v)
 }
 func (a *API) impactReport(w http.ResponseWriter, r *http.Request) {

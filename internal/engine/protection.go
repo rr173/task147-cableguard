@@ -23,7 +23,7 @@ func CircuitHasPower(s *model.Snapshot, c model.Circuit, blocked map[string]bool
 func UnsafeProtection(s *model.Snapshot, blocked map[string]bool) []model.Circuit {
 	var out []model.Circuit
 	for _, c := range s.Circuits {
-		if !c.Protected && !CircuitHasPower(s, c, blocked) {
+		if c.Protected && !CircuitHasPower(s, c, blocked) {
 			out = append(out, c)
 		}
 	}
