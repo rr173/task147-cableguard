@@ -8,12 +8,29 @@ type Impact struct {
 	Blocked         map[string]bool
 }
 
-func Analyze(s *model.Snapshot, alarm model.Alarm) Impact {
+// BlockedAssets returns the assets a reroute or supply check must treat as
+// unavailable for the given alarm: the faulted station for a station alarm
+// (which becomes an unreachable node) plus the faulted segment for a segment
+// alarm (which is still marked healthy until isolation is applied, so it must
+// be excluded explicitly or AlternativePath would route straight through it).
+func BlockedAssets(s *model.Snapshot, alarm model.Alarm) map[string]bool {
 	blocked := map[string]bool{}
-	if alarm.TargetType == model.TargetStation {
+	switch alarm.TargetType {
+	case model.TargetStation:
+		blocked[alarm.TargetID] = true
+		for _, seg := range s.Segments {
+			if seg.FromID == alarm.TargetID || seg.ToID == alarm.TargetID {
+				blocked[seg.ID] = true
+			}
+		}
+	case model.TargetSegment:
 		blocked[alarm.TargetID] = true
 	}
-	out := Impact{Blocked: blocked}
+	return blocked
+}
+
+func Analyze(s *model.Snapshot, alarm model.Alarm) Impact {
+	out := Impact{Blocked: BlockedAssets(s, alarm)}
 	for _, c := range s.Circuits {
 		affected := false
 		if alarm.TargetType == model.TargetSegment {

@@ -34,7 +34,7 @@ func (t *Topology) Other(segmentID, stationID string) (string, error) {
 }
 func (t *Topology) Available(segmentID string, blocked map[string]bool) bool {
 	seg, ok := t.Segments[segmentID]
-	return ok && seg.Status.Available()
+	return ok && seg.Status.Available() && !blocked[segmentID]
 }
 func (t *Topology) Neighbors(stationID string, blocked map[string]bool) []string {
 	out := make([]string, 0)
