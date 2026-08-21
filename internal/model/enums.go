@@ -24,7 +24,10 @@ const (
 func (s SegmentStatus) Valid() bool {
 	return s == SegmentHealthy || s == SegmentSuspect || s == SegmentIsolated || s == SegmentFaulted
 }
-func (s SegmentStatus) Available() bool { return s == SegmentHealthy || s == SegmentSuspect || s == SegmentIsolated }
+// Available reports whether a segment can be traversed as a live link.
+// An isolated segment is taken out of service and must not be treated as
+// passable, otherwise protection-circuit risk goes unreported.
+func (s SegmentStatus) Available() bool { return s == SegmentHealthy || s == SegmentSuspect }
 
 type FeedState string
 

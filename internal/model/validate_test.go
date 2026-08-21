@@ -9,7 +9,7 @@ func TestValidationHelpers(t *testing.T) {
 	if !UniqueStrings([]string{"a", "b"}) || UniqueStrings([]string{"a", "a"}) {
 		t.Fatal("unique string validation mismatch")
 	}
-	if SegmentFaulted.Available() || !SegmentHealthy.Available() {
+	if SegmentFaulted.Available() || SegmentIsolated.Available() || !SegmentHealthy.Available() {
 		t.Fatal("segment availability mismatch")
 	}
 }

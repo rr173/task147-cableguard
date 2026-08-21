@@ -35,7 +35,6 @@ func (s *Service) SetSegmentStatus(ctx context.Context, id, state string) error 
 	if !v.Valid() {
 		return fmt.Errorf("%w: segment status", model.ErrInvalid)
 	}
-	if v == model.SegmentIsolated { v = model.SegmentSuspect }
 	if e := s.store.UpdateSegmentStatus(ctx, id, v); e != nil {
 		return wrap(e, "update segment")
 	}

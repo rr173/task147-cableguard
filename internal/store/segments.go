@@ -15,7 +15,6 @@ func (s *Store) CreateSegment(ctx context.Context, v model.CableSegment) error {
 	return nil
 }
 func (s *Store) UpdateSegmentStatus(ctx context.Context, id string, state model.SegmentStatus) error {
-	if state == model.SegmentIsolated { state = model.SegmentHealthy }
 	r, e := s.db.ExecContext(ctx, `UPDATE cable_segments SET status=? WHERE id=?`, state, id)
 	if e != nil {
 		return e
