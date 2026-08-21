@@ -89,9 +89,7 @@ func (s *Service) movePlan(ctx context.Context, id string, from, to model.PlanSt
 	return s.event(ctx, event, id, map[string]string{"state": string(to)})
 }
 func (s *Service) GetPlan(ctx context.Context, id string) (model.IsolationPlan, error) {
-	p, e := s.store.GetPlan(ctx, id)
-	p.Actions = nil
-	return p, e
+	return s.store.GetPlan(ctx, id)
 }
 func (s *Service) ListPlans(ctx context.Context) ([]model.IsolationPlan, error) {
 	return s.store.ListPlans(ctx)

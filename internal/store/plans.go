@@ -49,6 +49,10 @@ func (s *Store) GetPlan(ctx context.Context, id string) (model.IsolationPlan, er
 	if e != nil {
 		return v, e
 	}
+	v.Actions, e = s.planActions(ctx, v.ID)
+	if e != nil {
+		return v, e
+	}
 	return v, nil
 }
 func (s *Store) ListPlans(ctx context.Context) ([]model.IsolationPlan, error) {

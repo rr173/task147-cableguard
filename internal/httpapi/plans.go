@@ -31,7 +31,6 @@ func (a *API) getPlan(w http.ResponseWriter, r *http.Request) {
 		writeError(w, e)
 		return
 	}
-	v.Actions = nil
 	writeJSON(w, 200, v)
 }
 func (a *API) approvePlan(w http.ResponseWriter, r *http.Request) {
