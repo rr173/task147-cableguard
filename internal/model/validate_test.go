@@ -12,4 +12,7 @@ func TestValidationHelpers(t *testing.T) {
 	if SegmentFaulted.Available() || !SegmentHealthy.Available() {
 		t.Fatal("segment availability mismatch")
 	}
+	if !FeedEnabled.Available() || !FeedLimited.Available() || FeedDisabled.Available() {
+		t.Fatal("feed availability mismatch")
+	}
 }

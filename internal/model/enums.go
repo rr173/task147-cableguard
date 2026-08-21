@@ -35,7 +35,7 @@ const (
 )
 
 func (s FeedState) Valid() bool     { return s == FeedEnabled || s == FeedLimited || s == FeedDisabled }
-func (s FeedState) Available() bool { return s == FeedEnabled || s == FeedLimited || s == FeedDisabled }
+func (s FeedState) Available() bool { return s == FeedEnabled || s == FeedLimited }
 
 type CircuitState string
 

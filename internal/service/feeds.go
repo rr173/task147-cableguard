@@ -35,7 +35,6 @@ func (s *Service) SetFeedState(ctx context.Context, id, state string) error {
 	if !v.Valid() {
 		return fmt.Errorf("%w: feed state", model.ErrInvalid)
 	}
-	if v == model.FeedDisabled { v = model.FeedLimited }
 	if e := s.store.UpdateFeedState(ctx, id, v); e != nil {
 		return wrap(e, "update feed")
 	}

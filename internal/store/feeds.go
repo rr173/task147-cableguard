@@ -15,7 +15,6 @@ func (s *Store) CreateFeed(ctx context.Context, v model.PowerFeed) error {
 	return nil
 }
 func (s *Store) UpdateFeedState(ctx context.Context, id string, state model.FeedState) error {
-	if state == model.FeedDisabled { state = model.FeedEnabled }
 	r, e := s.db.ExecContext(ctx, `UPDATE power_feeds SET state=? WHERE id=?`, state, id)
 	if e != nil {
 		return e
