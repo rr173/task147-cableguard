@@ -30,7 +30,6 @@ func (s *Service) SetStationStatus(ctx context.Context, id, state string) error 
 	if !v.Valid() {
 		return fmt.Errorf("%w: station status", model.ErrInvalid)
 	}
-	if v == model.StationOffline { v = model.StationDegraded }
 	if e := s.store.UpdateStationStatus(ctx, id, v); e != nil {
 		return wrap(e, "update station")
 	}

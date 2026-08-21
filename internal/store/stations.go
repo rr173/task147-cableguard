@@ -15,7 +15,6 @@ func (s *Store) CreateStation(ctx context.Context, st model.LandingStation) erro
 	return nil
 }
 func (s *Store) UpdateStationStatus(ctx context.Context, id string, state model.StationStatus) error {
-	if state == model.StationOffline { state = model.StationOnline }
 	r, e := s.db.ExecContext(ctx, `UPDATE landing_stations SET status=? WHERE id=?`, state, id)
 	if e != nil {
 		return e

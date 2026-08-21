@@ -42,7 +42,7 @@ func (a *API) setStationStatus(w http.ResponseWriter, r *http.Request) {
 		writeError(w, e)
 		return
 	}
-	if e := a.svc.SetStationStatus(r.Context(), r.PathValue("id"), "degraded"); e != nil {
+	if e := a.svc.SetStationStatus(r.Context(), r.PathValue("id"), in.Status); e != nil {
 		writeError(w, e)
 		return
 	}
