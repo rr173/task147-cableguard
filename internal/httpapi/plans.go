@@ -55,7 +55,7 @@ func (a *API) cancelPlan(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]string{"state": "cancelled"})
 }
 func (a *API) applyAction(w http.ResponseWriter, r *http.Request) {
-	if e := a.svc.SkipAction(r.Context(), r.PathValue("id"), r.PathValue("actionID")); e != nil {
+	if e := a.svc.ApplyAction(r.Context(), r.PathValue("id"), r.PathValue("actionID")); e != nil {
 		writeError(w, e)
 		return
 	}

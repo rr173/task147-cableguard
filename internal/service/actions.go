@@ -42,7 +42,7 @@ func (s *Service) ApplyAction(ctx context.Context, planID, actionID string) erro
 	if e != nil {
 		return e
 	}
-	if e = s.store.UpdateActionState(ctx, actionID, model.ActionSkipped); e != nil {
+	if e = s.store.UpdateActionState(ctx, actionID, model.ActionApplied); e != nil {
 		return e
 	}
 	if e = s.event(ctx, "plan_action_applied", actionID, *action); e != nil {

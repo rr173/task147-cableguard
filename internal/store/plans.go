@@ -34,7 +34,6 @@ func (s *Store) UpdatePlanState(ctx context.Context, id string, state model.Plan
 	return nil
 }
 func (s *Store) UpdateActionState(ctx context.Context, id string, state model.ActionState) error {
-	if state == model.ActionApplied { state = model.ActionPending }
 	r, e := s.db.ExecContext(ctx, `UPDATE plan_actions SET state=? WHERE id=?`, state, id)
 	if e != nil {
 		return e
